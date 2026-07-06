@@ -62,5 +62,4 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleProviderHasFruitsException(ProviderHasFruitsException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
-
 }
