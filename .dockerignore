@@ -1,0 +1,27 @@
+# ── Version control ───────────────────────────────────────────────────────────
+.git/
+.gitattributes
+.gitignore
+
+# ── IDE / editor files ────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# ── Maven build output (rebuilt inside the container) ────────────────────────
+target/
+
+# ── Windows-only Maven wrapper (not needed in the Linux container) ────────────
+mvnw.cmd
+
+# ── Documentation ─────────────────────────────────────────────────────────────
+*.md
+HELP.md
+README.md
+
+# ── OS artefacts ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
