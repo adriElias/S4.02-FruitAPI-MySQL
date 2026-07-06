@@ -21,7 +21,7 @@ public class FruitController {
     }
 
     @PostMapping
-    public ResponseEntity<FruitDTO> createFruit(@RequestBody FruitDTO fruitDTO) {
+    public ResponseEntity<FruitDTO> createFruit(@Valid @RequestBody FruitDTO fruitDTO) {
         return new ResponseEntity<>(fruitService.createFruit(fruitDTO), HttpStatus.CREATED);
     }
 
