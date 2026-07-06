@@ -72,6 +72,76 @@ public class FruitControllerTest {
     }
 
     @Test
+    void createFruit_Returns400_WhenNameIsBlank() throws Exception {
+
+        ProviderDTO providerDTO = new ProviderDTO();
+        providerDTO.setName("FruitesCorp");
+        providerDTO.setCountry("Spain");
+
+        String providerResponse = mockMvc.perform(post("/providers")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(providerDTO)))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        ProviderDTO savedProvider = objectMapper.readValue(providerResponse, ProviderDTO.class);
+
+        FruitDTO fruitDTO = new FruitDTO();
+        fruitDTO.setName("");
+        fruitDTO.setWeightInKilos(10);
+        fruitDTO.setProviderId(savedProvider.getId());
+
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(fruitDTO)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void createFruit_Returns400_WhenWeightIsInvalid() throws Exception {
+
+        ProviderDTO providerDTO = new ProviderDTO();
+        providerDTO.setName("FruitesCorp");
+        providerDTO.setCountry("Spain");
+
+        String providerResponse = mockMvc.perform(post("/providers")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(providerDTO)))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        ProviderDTO savedProvider = objectMapper.readValue(providerResponse, ProviderDTO.class);
+
+        FruitDTO fruitDTO = new FruitDTO();
+        fruitDTO.setName("Apple");
+        fruitDTO.setWeightInKilos(0);
+        fruitDTO.setProviderId(savedProvider.getId());
+
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(fruitDTO)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void createFruit_Returns400_WhenProviderIdIsNull() throws Exception {
+
+        FruitDTO fruitDTO = new FruitDTO();
+        fruitDTO.setName("Apple");
+        fruitDTO.setWeightInKilos(10);
+        fruitDTO.setProviderId(null);
+
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(fruitDTO)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void createFruit_Returns404_WhenProviderDoesNotExist() throws Exception {
 
         FruitDTO fruitDTO = new FruitDTO();
@@ -425,5 +495,4 @@ public class FruitControllerTest {
                         .content(objectMapper.writeValueAsString(updated)))
                 .andExpect(status().isBadRequest());
     }
-
 }
